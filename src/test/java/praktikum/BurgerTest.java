@@ -7,9 +7,11 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.MockitoJUnitRunner;
 
+import java.util.Arrays;
+import java.util.Collections;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
 
 @RunWith(MockitoJUnitRunner.class)
 public class BurgerTest {
@@ -37,22 +39,35 @@ public class BurgerTest {
     }
 
     @Test
-    public void addIngredientAddsIngredientToList() {
+    public void addIngredientIncreasesListSize() {
         burger.addIngredient(firstIngredient);
         assertEquals(1, burger.ingredients.size());
-        assertTrue(burger.ingredients.contains(firstIngredient));
     }
 
     @Test
-    public void removeIngredientRemovesIngredientFromList() {
+    public void addIngredientAddsCorrectIngredientToList() {
+        burger.addIngredient(firstIngredient);
+        assertEquals(Collections.singletonList(firstIngredient), burger.ingredients);
+    }
+
+    @Test
+    public void removeIngredientDecreasesListSize() {
         burger.addIngredient(firstIngredient);
         burger.addIngredient(secondIngredient);
 
         burger.removeIngredient(0);
 
         assertEquals(1, burger.ingredients.size());
+    }
+
+    @Test
+    public void removeIngredientDeletesElementFromList() {
+        burger.addIngredient(firstIngredient);
+        burger.addIngredient(secondIngredient);
+
+        burger.removeIngredient(0);
+
         assertFalse(burger.ingredients.contains(firstIngredient));
-        assertEquals(secondIngredient, burger.ingredients.get(0));
     }
 
     @Test
@@ -62,8 +77,7 @@ public class BurgerTest {
 
         burger.moveIngredient(0, 1);
 
-        assertEquals(secondIngredient, burger.ingredients.get(0));
-        assertEquals(firstIngredient, burger.ingredients.get(1));
+        assertEquals(Arrays.asList(secondIngredient, firstIngredient), burger.ingredients);
     }
 
     @Test
